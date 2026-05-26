@@ -36,4 +36,33 @@ function Logon({ onSetEmail = () => {}, onSetToken = () => {} }) {
   };
 }
 
+return (
+  <form onSubmit={handleSubmit}>
+    {authError && <p>{authError}</p>}
+    <div>
+      <label htmlFor="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+    </div>
+    <div>
+      <label htmlFor="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        required
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+    </div>
+    <button type="submit" disabled={isLogginOn}>
+      {isLoggingON ? "Logging in ..." : "Log in"}
+    </button>
+  </form>
+);
+
 export default Logon;
