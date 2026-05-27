@@ -65,6 +65,7 @@ function TodosPage({ token }) {
         credentials: "include",
         body: JSON.stringify({
           isCompleted: true,
+          createdAt: originalTodo.createAt,
         }),
       });
 
@@ -102,6 +103,7 @@ function TodosPage({ token }) {
         body: JSON.stringify({
           title: editedTodo.title,
           isCompleted: editedTodo.isCompleted,
+          createdAt: originalTodo.createAt,
         }),
       });
       if (!response.ok) {
