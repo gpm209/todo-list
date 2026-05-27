@@ -34,7 +34,7 @@ function TodosPage({ token }) {
       const data = await response.json();
 
       setTodoList((previous) =>
-        previous.map((todo) => (todo.id === newTodo.id ? data.task : todo)),
+        previous.map((todo) => (todo.id === newTodo.id ? data : todo)),
       );
     } catch (err) {
       setTodoList((previous) =>
