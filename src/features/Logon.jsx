@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-function Logon({ onSetEmail = () => {}, onSetToken = () => {} }) {
+function Logon({ onSetEmail, onSetToken }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
-  const [isLogginOn, setIsLoginOn] = useState(false);
+  const [isLoggingOn, setIsLoggingOn] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -34,35 +34,34 @@ function Logon({ onSetEmail = () => {}, onSetToken = () => {} }) {
       setIsLoggingOn(false);
     }
   };
+  return (
+    <form onSubmit={handleSubmit}>
+      {authError && <p>{authError}</p>}
+      <div>
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <div>
+        <label htmlFor="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </div>
+      <button type="submit" disabled={isLoggingOn}>
+        {isLoggingOn ? "Logging in ..." : "Log in"}
+      </button>
+    </form>
+  );
 }
-
-return (
-  <form onSubmit={handleSubmit}>
-    {authError && <p>{authError}</p>}
-    <div>
-      <label htmlFor="email">Email</label>
-      <input
-        id="email"
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-    </div>
-    <div>
-      <label htmlFor="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        required
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-    </div>
-    <button type="submit" disabled={isLogginOn}>
-      {isLoggingON ? "Logging in ..." : "Log in"}
-    </button>
-  </form>
-);
 
 export default Logon;
