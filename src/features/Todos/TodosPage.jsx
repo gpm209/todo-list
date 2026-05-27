@@ -44,7 +44,9 @@ function TodosPage({ token }) {
     }
   }
 
-  function completeTodo(id) {
+  async function completeTodo(id) {
+    const originalTodo = todoList.find((todo) => todo.id === id);
+
     const updateTodoList = todoList.map((todo) => {
       if (todo.id === id) {
         return { ...todo, isCompleted: true };
@@ -52,7 +54,32 @@ function TodosPage({ token }) {
       return todo;
     });
     setTodoList(updateTodoList);
+
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": token,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          isCompleted: true,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("failed to complete todo");
+      }
+    } catch (err) {
+      setTodoList((previous) =>
+        previous.map((todo) => (todo.id === id ? originalTodo : todo)),
+      );
+
+      setError(err.message);
+    }
   }
+
   function updateTodo(editedTodo) {
     const updateTodos = todoList.map((todo) => {
       if (todo.id === editedTodo.id) {
