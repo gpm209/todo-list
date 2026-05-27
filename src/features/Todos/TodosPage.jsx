@@ -20,7 +20,7 @@ function TodosPage({ token }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X_CSRF-TOKEN": token,
+          "X-CSRF-TOKEN": token,
         },
         credentials: "include",
         body: JSON.stringify({
@@ -80,7 +80,9 @@ function TodosPage({ token }) {
     }
   }
 
-  function updateTodo(editedTodo) {
+  async function updateTodo(editedTodo) {
+    const originalTodo = todoList.find((todo) => todo.id === editedTodo.id);
+
     const updateTodos = todoList.map((todo) => {
       if (todo.id === editedTodo.id) {
         return { ...editedTodo };
@@ -88,6 +90,33 @@ function TodosPage({ token }) {
       return todo;
     });
     setTodoList(updateTodos);
+
+    try {
+      const response = await fetch(`/api/tasks/${editedTodo.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": token,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          title: editedTodo.title,
+          isCompleted: editedTodo.isCompleted,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("failed to update todo");
+      }
+    } catch (err) {
+      // rollback
+      setTodoList((previous) =>
+        previous.map((todo) =>
+          todo.id === editedTodo.id ? originalTodo : todo,
+        ),
+      );
+
+      setError(err.message);
+    }
   }
 
   useEffect(() => {
@@ -95,7 +124,7 @@ function TodosPage({ token }) {
       setIsTodoListLoading(true);
       setError("");
       try {
-        const response = await fetch("api/tasks", {
+        const response = await fetch("/api/tasks", {
           method: "GET",
           headers: {
             "X-CSRF-TOKEN": token,
@@ -123,6 +152,18 @@ function TodosPage({ token }) {
 
   return (
     <div>
+      {error && (
+        <div>
+          <p>{error}</p>
+          <button onClick={() => setError("")}>Clear Error</button>
+        </div>
+      )}
+
+      {isTodoListLoading && (
+        <div>
+          <p>Loading...</p>
+        </div>
+      )}
       <TodoForm onAddTodo={addTodo} />
       <TodoList
         todoList={todoList}
