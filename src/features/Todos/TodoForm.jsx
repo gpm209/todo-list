@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { useState } from "react";
 
-import TextInputWithLabel from "../shared/TextInputWithLabel.jsx";
-import { isValidTodoTitle } from "../utils/todoValidation.js";
+import TextInputWithLabel from "../../shared/TextInputWithLabel.jsx";
+import { isValidTodoTitle } from "../../utils/todoValidation.js";
 
 function TodoForm({ onAddTodo }) {
   const inputRef = useRef();
