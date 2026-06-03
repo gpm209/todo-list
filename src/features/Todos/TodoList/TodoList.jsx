@@ -1,9 +1,13 @@
 import TodoListItem from "./TodoListItem.jsx";
 
-function TodoList({ todoList, onCompleteTodo, onUpdateTodo }) {
-  const filteredTodoList = todoList.filter(
-    (todo) => todo.isCompleted === false,
-  );
+function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion }) {
+  const filteredTodoList = useMemo(() => {
+    console.log(`Recalculating filtered todos (v${dataVersion})`);
+    return {
+      version: dataVersion,
+      todos: todoList.filter((todo) => todo.isCompleted === false),
+    };
+  }, [todoList, dataVersion]);
 
   return filteredTodoList.length === 0 ? (
     <p>Add todo above to get started</p>

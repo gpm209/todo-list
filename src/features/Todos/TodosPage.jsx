@@ -28,10 +28,7 @@ function TodosPage({ token }) {
       title: todoTitle,
       isCompleted: false,
     };
-    setTodoList((previous) =>
-      previous.map((todo) => (todo.id === tempId ? savedTodo : todo)),
-    );
-    invalidateCache();
+    setTodoList((previous) => [newTodo, ...previous]);
 
     try {
       const response = await fetch("/api/tasks", {
@@ -54,6 +51,8 @@ function TodosPage({ token }) {
       setTodoList((previous) =>
         previous.map((todo) => (todo.id === newTodo.id ? data : todo)),
       );
+
+      invalidateCache();
     } catch (err) {
       setTodoList((previous) =>
         previous.filter((todo) => todo.id !== newTodo.id),
@@ -90,6 +89,7 @@ function TodosPage({ token }) {
       if (!response.ok) {
         throw new Error("failed to complete todo");
       }
+      invalidateCache();
     } catch (err) {
       setTodoList((previous) =>
         previous.map((todo) => (todo.id === id ? originalTodo : todo)),
@@ -127,6 +127,7 @@ function TodosPage({ token }) {
       if (!response.ok) {
         throw new Error("failed to update todo");
       }
+      invalidateCache();
     } catch (err) {
       // rollback
       setTodoList((previous) =>
