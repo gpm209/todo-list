@@ -139,7 +139,15 @@ function TodosPage({ token }) {
       setIsTodoListLoading(true);
       setError("");
 
-      const params = new URLSearchParams({ sortBy, sortDirection });
+      const paramsObject = {
+        sortBy,
+        sortDirection,
+      };
+      if (debouncedFilterTerm) {
+        paramsObject.find = debouncedFilterTerm;
+      }
+
+      const params = new URLSearchParams(paramsObject);
 
       try {
         const response = await fetch(`/api/tasks?${params}`, {
