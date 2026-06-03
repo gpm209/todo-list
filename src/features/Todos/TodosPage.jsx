@@ -19,7 +19,6 @@ function TodosPage({ token }) {
   const [filterError, setFilterError] = useState("");
 
   const invalidateCache = useCallback(() => {
-    console.log("Invalidating memo cache after todo mutation");
     setDataVersion((prev) => prev + 1);
   }, []);
 
@@ -130,7 +129,6 @@ function TodosPage({ token }) {
       }
       invalidateCache();
     } catch (err) {
-      // rollback
       setTodoList((previous) =>
         previous.map((todo) =>
           todo.id === editedTodo.id ? originalTodo : todo,
