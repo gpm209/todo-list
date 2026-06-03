@@ -16,10 +16,11 @@ function TodosPage({ token }) {
   const [filterTerm, setFilterTerm] = useState("");
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
   const [dataVersion, setDataVersion] = useState(0);
+  const [filterError, setFilterError] = useState("");
 
   const invalidateCache = useCallback(() => {
     console.log("Invalidating memo cache after todo mutation");
-    setDataVersion((prev) => +1);
+    setDataVersion((prev) => prev + 1);
   }, []);
 
   async function addTodo(todoTitle) {
@@ -175,8 +176,17 @@ function TodosPage({ token }) {
         }
         const data = await response.json();
         setTodoList(data.tasks);
+        setFilterError("");
       } catch (err) {
-        setError(err.message);
+        if (
+          debouncedFilterTerm ||
+          sortBy !== "creationDate" ||
+          sortDirection !== "desc"
+        ) {
+          setFilterError(`Error filtering/sorting todos: ${err.message}`);
+        } else {
+          setError(`Error fetching todos: ${err.message}`);
+        }
       } finally {
         setIsTodoListLoading(false);
       }
@@ -192,6 +202,22 @@ function TodosPage({ token }) {
         <div>
           <p>{error}</p>
           <button onClick={() => setError("")}>Clear Error</button>
+        </div>
+      )}
+      {filterError && (
+        <div>
+          <p>{filterError}</p>
+          <button onClick={() => setFilterError("")}>Clear Filter Error</button>
+          <button
+            onClick={() => {
+              setFilterTerm("");
+              setSortBy("creationDate");
+              setSortDirection("desc");
+              setFilterError("");
+            }}
+          >
+            Reset Filters
+          </button>
         </div>
       )}
 
@@ -215,6 +241,7 @@ function TodosPage({ token }) {
         todoList={todoList}
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
+        dataVersion={dataVersion}
       />
     </div>
   );
