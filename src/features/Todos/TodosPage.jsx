@@ -10,7 +10,7 @@ function TodosPage({ token }) {
   const [error, setError] = useState("");
   const [isTodoListLoading, setIsTodoListLoading] = useState(false);
 
-  const [sortBy, setSortBy] = useState("creationDate");
+  const [sortBy, setSortBy] = useState("createdAt");
   const [sortDirection, setSortDirection] = useState("desc");
 
   const [filterTerm, setFilterTerm] = useState("");
@@ -178,7 +178,7 @@ function TodosPage({ token }) {
       } catch (err) {
         if (
           debouncedFilterTerm ||
-          sortBy !== "creationDate" ||
+          sortBy !== "createdAt" ||
           sortDirection !== "desc"
         ) {
           setFilterError(`Error filtering/sorting todos: ${err.message}`);
@@ -209,7 +209,7 @@ function TodosPage({ token }) {
           <button
             onClick={() => {
               setFilterTerm("");
-              setSortBy("creationDate");
+              setSortBy("createdAt");
               setSortDirection("desc");
               setFilterError("");
             }}
