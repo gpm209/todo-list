@@ -13,7 +13,7 @@ export const TODO_ACTIONS = {
 
   UPDATE_TODO_START: "UPDATE_TODO_START",
   UPDATE_TODO_SUCCESS: "UPDATE_TODO_SUCCESS",
-  UPDATE_TODO_ERROR: "UDPATE_TODO_ERROR",
+  UPDATE_TODO_ERROR: "UPDATE_TODO_ERROR",
 
   SET_SORT: "SET_SORT",
   SET_FILTER: "SET_FILTER",
@@ -26,11 +26,10 @@ export const initialTodoState = {
   error: "",
   filterError: "",
   isTodoListLoading: true,
-  sortBy: "CreatedAt",
+  sortBy: "createdAt",
   sortDirection: "asc",
   filterTerm: "",
   dataVersion: 0,
-  filterError: "",
 };
 
 export function todoReducer(state, action) {
@@ -46,7 +45,7 @@ export function todoReducer(state, action) {
     case TODO_ACTIONS.FETCH_SUCCESS:
       return {
         ...state,
-        todoList: action.payload,
+        todoList: action.payload.todos,
         isTodoListLoading: false,
         filterError: "",
       };
@@ -55,15 +54,15 @@ export function todoReducer(state, action) {
       return {
         ...state,
         isTodoListLoading: false,
-        error: action.payload.error || "",
-        filterError: action.payload.filterError || "",
+        error: action.payload.message || "",
+        filterError: action.payload.isFilterError ? action.payload.message : "",
       };
 
     case TODO_ACTIONS.ADD_TODO_START:
       return {
         ...state,
         error: "",
-        todoList: [action.payload, ...state.todoList],
+        todoList: [action.payload.newTodo, ...state.todoList],
       };
 
     case TODO_ACTIONS.ADD_TODO_SUCCESS:
@@ -88,10 +87,12 @@ export function todoReducer(state, action) {
       return {
         ...state,
         error: "",
-        todoList: action.payload,
+        todoList: state.todoList.map((todo) =>
+          todo.id === action.payload.id ? { ...todo, isCompleted: true } : todo,
+        ),
       };
 
-    case TODO_ACTIONS.COMPLETE_TODO_SUCCESs:
+    case TODO_ACTIONS.COMPLETE_TODO_SUCCESS:
       return {
         ...state,
         dataVersion: state.dataVersion + 1,
@@ -110,7 +111,11 @@ export function todoReducer(state, action) {
       return {
         ...state,
         error: "",
-        todoList: action.payload,
+        todoList: state.todoList.map((todo) =>
+          todo.id === action.payload.editedTodo.id
+            ? { ...action.payload.editedTodo }
+            : todo,
+        ),
       };
 
     case TODO_ACTIONS.UPDATE_TODO_SUCCESS:
@@ -153,11 +158,11 @@ export function todoReducer(state, action) {
         ...state,
         filterTerm: "",
         sortBy: "createdAt",
-        sortDirection: "desc",
+        sortDirection: "asc",
         filterError: "",
       };
 
     default:
-      throw new Error(`Unkown action type: ${action.type}`);
+      throw new Error(`Unknown action type: ${action.type}`);
   }
 }
