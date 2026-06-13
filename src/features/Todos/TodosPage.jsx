@@ -1,4 +1,5 @@
-import { useEffect, useReducer, useCallback } from "react";
+import { useEffect, useReducer } from "react";
+import { useAuth } from "../../contexts/AuthContext.jsx";
 import TodoForm from "./TodoForm.jsx";
 import TodoList from "./TodoList/TodoList.jsx";
 import SortBy from "../../shared/SortBy.jsx";
@@ -11,7 +12,8 @@ import {
   TODO_ACTIONS,
 } from "../../reducers/todoReducer.js";
 
-function TodosPage({ token }) {
+function TodosPage() {
+  const { token } = useAuth();
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
 
   const {

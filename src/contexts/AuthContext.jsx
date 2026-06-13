@@ -3,6 +3,7 @@ const AuthContext = createContext();
 
 export function useAuth() {
   const context = useContext(AuthContext);
+
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
@@ -43,45 +44,45 @@ export function AuthProvider({ children }) {
   };
   const logout = async () => {
     try {
-        if(!token) {
-            setEmail("");
-            setToken("");
-            return {success: true}: 
-        }
-        const options = {
-            method: "POST",
-            headers: {
-                "Context-Type": "application/json",
-                "X-CSRF-TOKEN": token,
-            },
-            credentials: "include",
-        };
-        const res = await fetch("/user/logoff", options);
-
+      if (!token) {
         setEmail("");
         setToken("");
+        return { success: true };
+      }
+      const options = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": token,
+        },
+        credentials: "include",
+      };
+      const res = await fetch("/api/users/logoff", options);
 
-        if (res.ok) {
-            return {success: true};
-        } else {
-            return {
-                success: false,
-                error: "Logout request failed",
-            };
-        }
-    } catch (error) {
-        setEmail("");
-        setToken("");
+      setEmail("");
+      setToken("");
 
+      if (res.ok) {
+        return { success: true };
+      } else {
         return {
-            success: false,
-            error: "Network error during logout",
+          success: false,
+          error: "Logout request failed",
         };
+      }
+    } catch (error) {
+      setEmail("");
+      setToken("");
+
+      return {
+        success: false,
+        error: "Network error during logout",
+      };
     }
   };
 
   const value = {
-    emial,
+    email,
     token,
     isAuthenticated: !!token,
     login,
