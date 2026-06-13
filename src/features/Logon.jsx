@@ -16,7 +16,7 @@ function Logon() {
 
     const result = await login(email, password);
 
-    if (!result.sucess) {
+    if (!result.success) {
       setAuthError(result.error);
     }
     setIsLoggingOn(false);

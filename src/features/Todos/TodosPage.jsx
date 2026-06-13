@@ -233,7 +233,9 @@ function TodosPage() {
       {filterError && (
         <div>
           <p>{filterError}</p>
-          <button onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}>
+          <button
+            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })}
+          >
             Clear Filter Error
           </button>
           <button
