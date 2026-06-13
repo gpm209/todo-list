@@ -206,10 +206,7 @@ function TodosPage() {
           type: TODO_ACTIONS.FETCH_ERROR,
           payload: {
             message: error.message,
-            isFilterError:
-              sortBy !== "createdAt" ||
-              sortDirection !== "desc" ||
-              debouncedFilterTerm,
+            isFilterError: Boolean(debouncedFilterTerm),
           },
         });
       }

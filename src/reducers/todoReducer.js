@@ -63,6 +63,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         error: "",
+        filterError: "",
         todoList: [action.payload.newTodo, ...state.todoList],
       };
 
@@ -88,6 +89,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         error: "",
+        filterError: "",
         todoList: state.todoList.map((todo) =>
           todo.id === action.payload.id ? { ...todo, isCompleted: true } : todo,
         ),
@@ -112,6 +114,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         error: "",
+        filterError: "",
         todoList: state.todoList.map((todo) =>
           todo.id === action.payload.editedTodo.id
             ? { ...action.payload.editedTodo }
