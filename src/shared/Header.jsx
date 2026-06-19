@@ -1,21 +1,16 @@
-import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext.jsx";
-function Header() {
-  const { isAuthenticated, logout } = useAuth();
-  const [logoutError, setLogoutError] = useState();
+import Navigation from "./Navigation.jsx";
+import Logoff from "../features/Logoff.jsx";
 
-  const handleLogout = async () => {
-    const result = await logout();
-    if (!result.success) {
-      setLogoutError(result.error);
-    }
-  };
+function Header() {
+  const { isAuthenticated } = useAuth();
 
   return (
     <header>
       <h1>Todo List</h1>
-      {logoutError && <p>{logoutError}</p>}
-      {isAuthenticated && <button onClick={handleLogout}>Log Out</button>}
+      <Navigation />
+
+      {isAuthenticated && <Logoff />}
     </header>
   );
 }

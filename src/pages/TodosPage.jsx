@@ -1,19 +1,22 @@
 import { useEffect, useReducer } from "react";
-import { useAuth } from "../../contexts/AuthContext.jsx";
-import TodoForm from "./TodoForm.jsx";
-import TodoList from "./TodoList/TodoList.jsx";
-import SortBy from "../../shared/SortBy.jsx";
-import FilterInput from "../../shared/FilterInput.jsx";
-import useDebounce from "../../utils/useDebounce.js";
+import { useAuth } from "../contexts/AuthContext.jsx";
+import { useSearchParams } from "react-router";
+import TodoForm from "../features/Todos/TodoForm.jsx";
+import TodoList from "../features/Todos/TodoList/TodoList.jsx";
+import SortBy from "../shared/SortBy.jsx";
+import FilterInput from "../shared/FilterInput.jsx";
+import StatusFilter from "../shared/StatusFilter.jsx";
+import useDebounce from "../utils/useDebounce.js";
 
 import {
   todoReducer,
   initialTodoState,
   TODO_ACTIONS,
-} from "../../reducers/todoReducer.js";
+} from "../reducers/todoReducer.js";
 
 function TodosPage() {
   const { token } = useAuth();
+  const [searchParams] = useSearchParams();
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
 
   const {
@@ -26,6 +29,8 @@ function TodosPage() {
     dataVersion,
     filterError,
   } = state;
+
+  const statusFilter = searchParams.get("status") || "all";
 
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
@@ -266,6 +271,7 @@ function TodosPage() {
           })
         }
       />
+      <StatusFilter />
       <FilterInput
         filterTerm={filterTerm}
         onFilterChange={handleFilterChange}
@@ -276,6 +282,7 @@ function TodosPage() {
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
+        statusFilter={statusFilter}
       />
     </div>
   );
