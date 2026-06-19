@@ -15,7 +15,7 @@ function AboutPage() {
       <section>
         <h2>Technologies Used</h2>
         <ul>
-          <lli>React</lli>
+          <li>React</li>
           <li>React Router</li>
           <li>Vite</li>
           <li>Context API</li>
