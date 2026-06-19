@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext.jsx";
 
 function ProfilePage() {
-  const { user, token } = useAuth();
+  const { email, token } = useAuth();
   const [todoStats, setTodoStats] = useState({
     total: 0,
     completed: 0,
@@ -63,7 +63,7 @@ function ProfilePage() {
 
       <section>
         <h2>User Information</h2>
-        <p>Name: {user?.name || "Unknown"}</p>
+        <p>Name: {email || "Unknown"}</p>
         <p>Status: {token ? "Authenticated" : "Not authenticated"}</p>
       </section>
 

@@ -8,7 +8,7 @@ function NotFoundPage() {
       <nav>
         <ul>
           <li>
-            <link to="/">Go Home</link>
+            <Link to="/">Go Home</Link>
           </li>
           <li>
             <Link to="/login">Login</Link>
